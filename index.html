@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>DINAMITA POS · Demo local</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>DINAMITA POS <small>· Demo local (sin backend)</small></h1>
+    <div class="topbar-actions">
+      <button id="btnDemo" class="chip">Demo</button>
+      <button id="btnReset" class="chip warn">Reset</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="clientes">Clientes</button>
+    <button class="tab" data-tab="inventario">Inventario</button>
+    <button class="tab" data-tab="movs">Movimientos</button>
+    <button class="tab" data-tab="ventas">Ventas</button>
+  </nav>
+
+  <!-- CLIENTES -->
+  <section id="clientes" class="view show">
+    <div class="row g">
+      <div class="col">
+        <input id="qCliente" class="input" placeholder="Buscar nombre o teléfono…">
+      </div>
+      <div class="col fit">
+        <select id="fEstado" class="input">
+          <option value="todos">Todos</option>
+          <option value="activos">Activos</option>
+          <option value="vencidos">Vencidos</option>
+        </select>
+      </div>
+      <div class="col fit">
+        <button id="btnBuscarClientes" class="btn">Buscar</button>
+      </div>
+      <div class="col right">
+        <button id="btnExportClientesCSV" class="chip">CSV</button>
+        <button id="btnExportClientesPDF" class="chip">PDF</button>
+        <button id="btnAddCliente" class="btn primary">Agregar cliente</button>
+      </div>
+    </div>
+
+    <div class="stats" id="statsClientes"></div>
+
+    <table class="table" id="tblClientes">
+      <thead>
+        <tr>
+          <th>Cliente</th><th>Contacto</th><th>Plan</th><th>Vigencia</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Datos locales (localStorage). Listo para integrar a backend.</p>
+  </section>
+
+  <!-- INVENTARIO -->
+  <section id="inventario" class="view">
+    <div class="row g">
+      <div class="col">
+        <button id="btnAddProducto" class="btn primary">Agregar producto</button>
+      </div>
+      <div class="col right">
+        <button id="btnExportInvPDF" class="chip">PDF</button>
+      </div>
+    </div>
+
+    <table class="table" id="tblProductos">
+      <thead>
+        <tr>
+          <th>Producto</th><th>Stock</th><th>Stock mín.</th><th>Precio</th><th>SKU</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- MOVIMIENTOS -->
+  <section id="movs" class="view">
+    <div class="row g">
+      <div class="col">
+        <button id="btnNewMov" class="btn">Nuevo movimiento</button>
+      </div>
+      <div class="col right">
+        <span class="badge" id="sumEntradas">Entradas: 0</span>
+        <span class="badge" id="sumSalidas">Salidas: 0</span>
+        <span class="badge dark" id="sumNeto">Neto: 0</span>
+        <button id="btnMovsCSV" class="chip">CSV</button>
+        <button id="btnMovsPDF" class="chip">PDF</button>
+      </div>
+    </div>
+
+    <table class="table" id="tblMovs">
+      <thead>
+        <tr>
+          <th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Stock resultante</th><th>Nota</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Función pública disponible: <code>registrarMovimientoVentaDesdeTPV({productoId, cantidad, fechaISO, nota})</code></p>
+  </section>
+
+  <!-- VENTAS -->
+  <section id="ventas" class="view">
+    <div class="row g">
+      <div class="col">
+        <select id="selProdVenta" class="input"></select>
+      </div>
+      <div class="col fit">
+        <input id="inpPrecioVenta" class="input" type="number" step="0.01" placeholder="Precio">
+      </div>
+      <div class="col fit">
+        <input id="inpCantVenta" class="input" type="number" min="1" value="1">
+      </div>
+      <div class="col fit">
+        <button id="btnAddCarrito" class="btn">Agregar al carrito</button>
+      </div>
+      <div class="col right">
+        <button id="btnGoMovs" class="chip">Movs</button>
+      </div>
+    </div>
+
+    <h3>Carrito</h3>
+    <table class="table" id="tblCarrito">
+      <thead><tr><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="row g mt">
+      <div class="col">
+        <button id="btnCancelarVenta" class="btn">Cancelar</button>
+      </div>
+      <div class="col right">
+        <div class="total">Total: <span id="lblTotal">$0.00</span></div>
+        <button id="btnCobrar" class="btn primary">Cobrar</button>
+      </div>
+    </div>
+
+    <p class="note">Al cobrar, se descuenta stock, se registra movimiento y se genera ticket.</p>
+  </section>
+
+  <!-- MODAL -->
+  <dialog id="modal">
+    <div id="modalBox"></div>
+  </dialog>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
